@@ -1,0 +1,21 @@
+Welcome to AstroOrbit!
+
+This is a simple numerical integrator tool for orbit propagation. There are multiple modes included within this program, which you can select by clicking on the "Mode" button. The menus are as follows:
+- Planet mode is used for basic orbital integration of bound systems
+- Comet mode is used for smaller objects (think of a better way to say it)
+- Chaos mode is a fully customizable menu which allows for any kind of system (hence, chaos)
+
+Each of the modes, except chaos, possesses pre-programmed presets, which you can select from a dropdown menu "Presets" on the right side of the window, where several other options are present:
+- "Integrator" dropdown menu allows you to choose the preferred method of integration between the Euler integration, Leapfrog integration and Runge-Kutta 4
+- "dt" slide bar allows you to customize the time step performed in each integration. The smaller the number, the more accurate the integration, but the longer the simulation will take
+- "speed" slide bar changes the amount of integration steps per frame displayed. It is only a visual setting, and has no effect on the actual integrator
+- "Start", "Pause", "Resume" and "Reset" buttons perform the action of their label. Reset button resets the system to its initial settings, it does NOT delete all input data
+- "Trails" and "Labels" checkboxes allow the user to display a trail of the body or the label of the body respectively in the simulation box
+
+Below, you can find the "Bodies" menu box. Here, you can input your own bodies by filling in their appropriate data and clicking the add button. You can also delete a body by selecting it from the body list and clicking delete. The apply button (what does it really do again?)
+
+On the top, there are also options to select units between the Astronomical (Solar) units, SI units and nbody units. There is also a statistics menu which allows you to display the (statistics options tbd)
+
+In case of the simulation suddenly stopping, please check the bottom of the window for any messages, such as "Mercury ejected. Press Reset to start again".
+
+If you encounter any bugs, please inform us at (dummy email address or a real one, idk), we'd be happy to help!

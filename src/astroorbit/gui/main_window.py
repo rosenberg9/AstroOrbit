@@ -5,6 +5,7 @@ from functools import partial
 from tkinter import ttk
 import tkinter.font as tkfont
 import numpy as np
+from pathlib import Path
 
 from astroorbit.gui.canvas import OrbitCanvas
 from astroorbit.gui.help import HELP, Tooltip
@@ -55,6 +56,10 @@ class MainWindow:
         ttk.Label(top, text="AstroOrbit", font=("Helvetica", 32, "bold")).pack(side="left")
         self._menu(top, "Mode", self.mode_var, {m.label: k for k, m in MODES.items()}, self.load_mode)
         self._menu(top, "Units", self.unit_var, {k: k for k in UNIT_SYSTEMS}, self.load_units)
+
+        #info button at the top
+        ib = ttk.Button(top, text="Info", command=lambda: self.open_info(self))
+        ib.pack(side="right", padx=(16, 0))
 
         # status bar at the bottom: white simulation info, then red messages
         bar = tk.Frame(self.root, bg=STATUS_BG)
@@ -136,6 +141,24 @@ class MainWindow:
     def apply_dt(self, dt):
         self.sim.dt = dt
         self.redraw()
+
+    # info 
+    def open_info(self, dummy):
+        infodir = Path(__file__).parent.parent.parent.parent
+        # infotext = np.loadtxt(infodir / Path("info.txt"), dtype = str)
+        # print(infotext)
+        def update_wrap(event):
+            # Set wraplength slightly smaller than the window width (e.g., minus 20px padding)
+            infolabel.config(wraplength=info_window.winfo_width() - 20)
+        
+        with open(infodir / Path("info.txt"), "r", encoding="utf-8") as infofile:
+            infotext = infofile.read()
+            info_window = tk.Toplevel(self.root)
+            info_window.title("Info")
+            info_window.geometry("1000x1000")
+            infolabel = tk.Label(info_window, text=infotext)
+            infolabel.pack(side="left", padx=(20, 0), pady=(20, 0), anchor="center")
+            info_window.bind("<Configure>", update_wrap)
 
     def command(self, cmd):
         """Start / Pause / Resume / Reset buttons."""
