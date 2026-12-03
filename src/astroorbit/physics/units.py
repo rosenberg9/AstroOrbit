@@ -39,7 +39,7 @@ def convert(value, kind, frm, to):
 
 
 ASTRO = UnitSystem("astro", "AU", "yr", "Msun", 4 * math.pi ** 2, AU, YR, MSUN)
-SI = UnitSystem("SI", "km", "s", "kg", G_SI * 1e-9, 1e3, 1.0, 1.0)
+SI = UnitSystem("SI", "m", "s", "kg", G_SI, 1, 1.0, 1.0)
 NBODY = UnitSystem("nbody", "L", "T", "M", 1.0, AU, (AU ** 3 / (G_SI * MSUN)) ** 0.5, MSUN)
 
 UNIT_SYSTEMS = {u.name: u for u in (ASTRO, SI, NBODY)}

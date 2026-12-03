@@ -48,7 +48,7 @@ class MainWindow:
         self.load_mode("planet")
         self._tick()
 
-    # ------------------------------------------------------------ layout ---
+    # layout
     def _build(self):
         top = ttk.Frame(self.root, padding=(10, 6))
         top.pack(fill="x")
@@ -155,6 +155,7 @@ class MainWindow:
 
     def refresh_bodies(self, keep=None):
         self.body_panel.set_bodies(self.sim.initial_bodies(), keep)
+        self.plots.set_central(self.sim.system.names[0])
         self.redraw()
 
     def select_body(self, i):
