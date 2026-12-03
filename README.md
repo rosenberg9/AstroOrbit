@@ -18,35 +18,30 @@ Without installing: `cd src && python -m astroorbit`. Needs a Python with Tk
 AstroOrbit/
 ├── README.md
 ├── pyproject.toml            # dependencies, `astroorbit` command, pytest config
+├── docs/                     # design diagrams (draw.io)
 ├── src/astroorbit/
 │   ├── __main__.py           # `python -m astroorbit`
+│   ├── simulation.py         # engine: clock, run state, history, ejection check
+│   ├── modes.py              # planet / comet / chaos modes + load_presets()
 │   ├── physics/              # pure physics, never imports the GUI
 │   │   ├── body.py           # Body dataclass (name, mass, x, y, vx, vy)
 │   │   ├── system.py         # System: flat numpy arrays + add/edit/remove bodies
-│   │   ├── forces.py         # Newtonian / other??
+│   │   ├── forces.py         # Newtonian N-body accelerations
+│   │   ├── integrators.py    # Euler, RK4, leapfrog + INTEGRATORS dict
 │   │   └── units.py          # AU/yr/Msun, SI, G=1 unit systems
-│   ├── integrators/
-│   │   ├── base.py           # Integrator interface + registry
-│   │   ├── euler.py
-│   │   ├── rk4.py
-│   │   └── leapfrog.py
 │   ├── analysis/
-│   │   ├── elements.py       # a, e, ... from state vectors
-│   │   ├── conservation.py   # energy, angular momentum drift
-│   │   └── stability.py      # close encounters, Lyapunov estimate, period ratios
-│   ├── simulation.py         # engine: system + force + integrator + clock + history
-│   ├── modes.py              # planet / comet / chaos
-│   ├── presets/
-│   │   ├── loader.py
-│   │   └── data/             # one JSON file per preset, tagged with its mode
+│   │   ├── elements.py       # a, e, period from state vectors
+│   │   ├── conservation.py   # kinetic, potential, total energy
+│   │   └── stability.py      # close encounters, ejections, period ratios
+│   ├── presets/              # one JSON file per preset, tagged with its mode
 │   ├── gui/                  # desktop front-end (tkinter)
 │   │   ├── main_window.py    # wires everything together
-│   │   ├── canvas.py         # drawing, zoom, pan
-│   │   ├── panels/           # controls.py, bodies.py
-│   │   ├── plots.py
-│   │   └── help.py           # tooltip texts
-│   └── web/                  # browser version (later)
-└── tests/
+│   │   ├── canvas.py         # drawing, zoom, pan, trails
+│   │   ├── plots.py          # live matplotlib plots
+│   │   ├── help.py           # tooltip texts
+│   │   └── panels/           # controls.py, bodies.py, dropdowns.py
+│   └── web/                  # browser version (planned, empty)
+└── tests/                    # pytest, mirrors src/: test_physics/, test_analysis/
 ```
 
 ## Status
