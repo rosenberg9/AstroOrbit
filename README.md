@@ -17,36 +17,30 @@ Without installing: `cd src && python -m astroorbit`. Needs a Python with Tk
 ```
 AstroOrbit/
 ├── README.md
-├── pyproject.toml            # dependencies, `astroorbit` command, pytest config
+├── pyproject.toml            # package dependencies
+├── docs/                     # design diagram
 ├── src/astroorbit/
-│   ├── __main__.py           # `python -m astroorbit`
-│   ├── physics/              # pure physics, never imports the GUI
-│   │   ├── body.py           # Body dataclass (name, mass, x, y, vx, vy)
-│   │   ├── system.py         # System: flat numpy arrays + add/edit/remove bodies
-│   │   ├── forces.py         # Newtonian / other??
-│   │   └── units.py          # AU/yr/Msun, SI, G=1 unit systems
-│   ├── integrators/
-│   │   ├── base.py           # Integrator interface + registry
-│   │   ├── euler.py
-│   │   ├── rk4.py
-│   │   └── leapfrog.py
+│   ├── __main__.py           # Launch main window
+│   ├── simulation.py         # changing the state, moving each body, updating its status, saving its data
+│   ├── modes.py              # planet / comet / chaos modes, each with built in presets
+│   ├── physics/              
+│   │   ├── body.py           # Body dataclass, endowed with position, mass, velocity, colour, name, display size
+│   │   ├── system.py         # State of bodies (adding, removing, updating)
+│   │   ├── forces.py         # Newtonian N-body gravity
+│   │   ├── integrators.py    # Euler, RK4, leapfrog
+│   │   └── units.py          # SI units, N-body unit (G = M = L = 1, with M = 1 Msun and L = 1 AU), astro (Msun, AU, AU/yr)
 │   ├── analysis/
-│   │   ├── elements.py       # a, e, ... from state vectors
-│   │   ├── conservation.py   # energy, angular momentum drift
-│   │   └── stability.py      # close encounters, Lyapunov estimate, period ratios
-│   ├── simulation.py         # engine: system + force + integrator + clock + history
-│   ├── modes.py              # planet / comet / chaos
-│   ├── presets/
-│   │   ├── loader.py
-│   │   └── data/             # one JSON file per preset, tagged with its mode
-│   ├── gui/                  # desktop front-end (tkinter)
-│   │   ├── main_window.py    # wires everything together
-│   │   ├── canvas.py         # drawing, zoom, pan
-│   │   ├── panels/           # controls.py, bodies.py
-│   │   ├── plots.py
-│   │   └── help.py           # tooltip texts
-│   └── web/                  # browser version (later)
-└── tests/
+│   │   ├── elements.py       # semi-major axis, eccentricity, period
+│   │   ├── conservation.py   # kinetic, potential, total energy
+│   │   └── stability.py      # close encounters of bodies, ejection of bodies
+│   ├── presets/              # one JSON file per preset
+│   └── gui/                  
+│       ├── main_window.py    # combines all the components to be visualized
+│       ├── canvas.py         # simulation window
+│       ├── plots.py          # matplotlib plots
+│       ├── help.py           # tooltip help boxes
+│       └── panels/           # controls.py, bodies.py, dropdowns.py
+└── tests/                   
 ```
 
 ## Status

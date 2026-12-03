@@ -45,7 +45,7 @@ MODES = {
                     "perturbed by the planets. Small time steps near perihelion.",
         units=ASTRO,
         default_dt=1e-4,
-        plots=("Total System Energy", "Distance to Sun",),
+        plots=("Total System Energy", "Distance to body",),
     ),
     "chaos": Mode(
         key="chaos",

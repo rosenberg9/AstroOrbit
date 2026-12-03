@@ -1,4 +1,5 @@
 """Plots of quantities over time (orbital elements, energy error, ...)."""
+from cProfile import label
 from tkinter import ttk
 import tkinter as tk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
@@ -15,7 +16,7 @@ HISTORY_KEYS = {
     "Semi-major axis": "a",
     "Eccentricity": "e",
     "Energy error": "energy_error",
-    "Distance to Sun": "r",
+    "Distance to body": "r",
     "Total System Energy": "E",
 }
 
@@ -42,6 +43,7 @@ class PlotsPanel(ttk.LabelFrame):
         self.axes = {}   # history key -> matplotlib axes
         self.lines = {}  # (history key, line name) -> matplotlib line
         self.frame = 0
+        self.central = "body 0"
         self._last = None  # (history, colors) of the last refresh, to redraw after a toggle
 
     def set_mode(self, mode):
@@ -57,7 +59,8 @@ class PlotsPanel(ttk.LabelFrame):
         self.axes, self.lines = {}, {}
         for n, title in enumerate(titles):
             ax = self.fig.add_subplot(1, len(titles), n + 1, facecolor=BG)
-            ax.set_title(title, color=TEXT, fontsize=9)
+            label = f"Distance to {self.central}" if HISTORY_KEYS[title] == "r" else title
+            ax.set_title(label, color=TEXT, fontsize=9)
             ax.tick_params(colors=TEXT, labelsize=7)
             ax.yaxis.get_offset_text().set_fontsize(7)
             for spine in ax.spines.values():
@@ -76,6 +79,13 @@ class PlotsPanel(ttk.LabelFrame):
         self.lines = {}
         self._last = None
         self.canvas.draw_idle()
+
+    def set_central(self, name):
+        """Retitle the distance plot after the first body (e.g. "Distance to Sun")."""
+        self.central = name
+        if "r" in self.axes:
+            self.axes["r"].set_title(f"Distance to {name}", color=TEXT, fontsize=9)
+            self.canvas.draw_idle()
 
     def refresh(self, history, colors):
         """Called every frame; redraws once every REFRESH_EVERY frames."""
