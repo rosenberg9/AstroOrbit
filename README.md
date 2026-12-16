@@ -5,6 +5,7 @@ orbital simulator application
 
 ```
 git clone https://github.com/rosenberg9/AstroOrbit.git
+cd astroorbit
 python -m pip install -e ".[dev]"   # once, inside your environment
 astroorbit                          # or: python -m astroorbit
 pytest                              # run the tests
