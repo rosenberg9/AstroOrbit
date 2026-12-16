@@ -11,8 +11,7 @@ astroorbit                          # or: python -m astroorbit
 pytest                              # run the tests
 ```
 
-Without installing: `cd src && python -m astroorbit`. Needs a Python with Tk
-(e.g. Anaconda's; Homebrew Python needs `brew install python-tk`).
+Users are invited to read ```AstroOrbit_report.pdf```, in particular section 8 for a detailed user guide. This section provides details for the user to use the software and may be useful for those who wish to test it.
 
 ## Structure
 
