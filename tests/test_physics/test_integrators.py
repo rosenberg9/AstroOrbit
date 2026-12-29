@@ -9,7 +9,7 @@ from astroorbit.physics.forces import newtonian
 from astroorbit.physics.units import ASTRO
 
 # accuracy expected after one circular orbit with dt = 1e-3 yr
-TOLERANCE = {"Euler": 1, "RK4": 1e-3, "Leapfrog": 1e-3}
+TOLERANCE = {"Euler": 0.4, "RK4": 1e-8, "Leapfrog": 1e-4}
 
 
 @pytest.mark.parametrize("name", list(TOLERANCE))
